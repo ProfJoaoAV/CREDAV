@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Arcade Game Studio — Game Builder</title>
+<style>
+:root{--bg:#0b1020;--panel:#131b30;--panel2:#19243d;--line:#2b3856;--text:#edf3ff;--muted:#9eacc8;--accent:#7c5cff;--cyan:#42d6d0;--good:#62d69b;--radius:18px}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 15% 0%,#202754 0,transparent 42%),radial-gradient(ellipse at 90% 10%,#163d4a 0,transparent 35%),var(--bg);color:var(--text);font:15px/1.5 Inter,system-ui,-apple-system,Segoe UI,sans-serif}
+.wrap{max-width:1180px;margin:auto;padding:28px 20px 60px}.hero{display:flex;justify-content:space-between;gap:24px;align-items:center;margin-bottom:24px}.eyebrow{color:var(--cyan);font-size:12px;font-weight:800;letter-spacing:.18em;text-transform:uppercase}.hero h1{font-size:clamp(28px,5vw,48px);line-height:1.05;margin:8px 0 12px;letter-spacing:-.04em}.hero p{max-width:720px;color:var(--muted);margin:0}.logo{width:76px;height:76px;border-radius:22px;background:linear-gradient(135deg,var(--accent),#27c7c6);display:grid;place-items:center;font-size:34px;box-shadow:0 15px 40px #0007;flex:none}
+.layout{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(340px,.85fr);gap:20px;align-items:start}.panel{background:linear-gradient(180deg,#17213aee,#111a2eee);border:1px solid var(--line);border-radius:var(--radius);padding:22px;box-shadow:0 18px 50px #0003}.panel h2{font-size:18px;margin:0 0 4px}.sub{color:var(--muted);font-size:13px;margin:0 0 18px}.section{padding:18px 0;border-top:1px solid #ffffff12}.section:first-of-type{border-top:0;padding-top:0}.section h3{font-size:14px;color:#cbd7f4;margin:0 0 14px;display:flex;align-items:center;gap:9px}.num{width:25px;height:25px;border-radius:8px;background:#30275c;color:#c7baff;display:grid;place-items:center;font-size:12px;font-weight:800}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:13px}.field{min-width:0}.field.full{grid-column:1/-1}label{display:block;font-size:12px;font-weight:700;color:#c6d1e8;margin:0 0 6px}input,select,textarea{width:100%;background:#0b1327;border:1px solid #34415f;color:var(--text);border-radius:10px;padding:11px 12px;font:inherit;font-size:14px;outline:none}input:focus,select:focus,textarea:focus{border-color:var(--accent);box-shadow:0 0 0 3px #7c5cff25}textarea{min-height:86px;resize:vertical}input::placeholder,textarea::placeholder{color:#71809f}.hint{font-size:11px;color:#8594b2;margin-top:5px}.checks{display:flex;flex-wrap:wrap;gap:8px}.chip{display:flex;align-items:center;gap:7px;background:#0c152a;border:1px solid #2c3a58;border-radius:10px;padding:8px 10px;font-size:12px;color:#c9d5ed}.chip input{width:auto;accent-color:var(--accent);margin:0}.toggleline{display:flex;align-items:center;gap:10px}.toggleline input{width:auto;accent-color:var(--accent)}.actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:18px}.btn{border:0;border-radius:11px;padding:11px 15px;font-weight:800;font-size:13px;cursor:pointer;color:white;background:linear-gradient(135deg,var(--accent),#5942c8);box-shadow:0 8px 22px #5d45d344}.btn.secondary{background:#24314e;border:1px solid #405071;box-shadow:none}.btn.teal{background:linear-gradient(135deg,#1caaa9,#247d9a)}.btn:hover{filter:brightness(1.12);transform:translateY(-1px)}.right{position:sticky;top:16px}.prompthead{display:flex;justify-content:space-between;align-items:center;gap:12px}.status{font-size:11px;color:var(--good);font-weight:800}.promptbox{width:100%;height:600px;margin-top:14px;white-space:pre-wrap;line-height:1.55;font:12px/1.55 ui-monospace,SFMono-Regular,Consolas,monospace;background:#080e1d;border:1px solid #2c3957;border-radius:12px;padding:15px;color:#d5e0f8;resize:vertical}.tip{background:#142b38;border:1px solid #235260;color:#b9e9e7;padding:13px 14px;border-radius:12px;font-size:12px;margin-top:14px}.tip strong{color:#fff}.hidden{display:none!important}.footer{text-align:center;color:#71809f;font-size:11px;margin-top:22px}
+@media(max-width:900px){.layout{grid-template-columns:1fr}.right{position:static}.promptbox{height:420px}.hero{align-items:flex-start}.logo{width:58px;height:58px;font-size:27px}}
+@media(max-width:560px){.wrap{padding:20px 12px 40px}.panel{padding:16px}.grid{grid-template-columns:1fr}.field.full{grid-column:auto}.hero{gap:12px}.logo{display:none}.actions .btn{flex:1}}
+.tabs{display:flex;gap:8px;margin-top:14px}.tab{flex:1;border:1px solid #405071;background:#24314e;color:#c9d5ed;border-radius:10px;padding:9px 10px;font-weight:800;font-size:12px;cursor:pointer}.tab.on{background:linear-gradient(135deg,var(--accent),#5942c8);color:#fff;border-color:transparent}.tabs+.promptbox{margin-top:10px}.status.warn{color:#ffb454}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="hero">
+  <div><div class="eyebrow">Ferramenta para professores · sem programação</div><h1>ARCADE GAME STUDIO<br><span style="color:#9b8aff">GAME BUILDER</span></h1><p>Define a ideia do teu jogo, escolhe o estilo e as mecânicas. O gerador prepara um prompt completo para copiares para o Gemini e começares a desenvolver o teu videojogo HTML5 por etapas.</p></div>
+  <div class="logo" aria-hidden="true">✦</div>
+</header>
+<div class="layout">
+<main class="panel">
+  <h2>Configuração do jogo</h2><p class="sub">Preenche apenas o que souberes. Podes deixar campos em branco e pedir ao Gemini que apresente sugestões.</p>
+  <div class="section">
+    <h3><span class="num">01</span> Conceito e estilo</h3>
+    <div class="grid">
+      <div class="field full"><label for="title">Nome provisório do jogo</label><input id="title" placeholder="Ex.: Space Defender — Missão Planeta Azul"></div>
+      <div class="field"><label for="genre">Tipo de jogo</label><select id="genre"><option>Run and Gun (ação lateral)</option><option>Beat ’em Up (combate corpo a corpo)</option><option>Space Shooter (naves)</option><option>Plataformas</option><option>Top-Down Shooter (vista de cima)</option><option>Pang / Bubble Shooter</option><option>Corridas</option><option>Tower Defense</option><option>Survival / Roguelike</option><option>Puzzle / Aventura</option><option>Escape Room</option><option>Outro — propor uma ideia original</option></select></div>
+      <div class="field"><label for="view">Perspetiva</label><select id="view"><option>2D lateral</option><option>2D vista de cima (top-down)</option><option>2.5D isométrica</option><option>3D (simplificada, no browser)</option><option>Ecrã fixo / arena</option><option>Escolher a mais adequada</option></select></div>
+      <div class="field"><label for="style">Estilo gráfico</label><select id="style"><option>Pixel art HD / 16-bit remasterizado</option><option>Cartoon 2D moderno</option><option>Pixel art retro arcade</option><option>Ilustração 2D desenhada</option><option>2.5D isométrico detalhado</option><option>Futurista / sci-fi</option><option>Cyberpunk</option><option>Fantasia / medieval</option><option>Realismo estilizado</option><option>O Gemini deve sugerir</option></select></div>
+      <div class="field"><label for="difficulty">Dificuldade</label><select id="difficulty"><option>Progressiva (começa simples e aumenta)</option><option>Fácil e acessível</option><option>Média</option><option>Desafiante</option><option>Adaptativa ao desempenho</option></select></div>
+      <div class="field"><label for="levels">Número de níveis / fases</label><select id="levels"><option>3</option><option selected>5</option><option>6</option><option>8</option><option>10</option><option>Infinito / sobrevivência</option><option>A definir pelo Gemini</option></select></div>
+      <div class="field full"><label for="references">Jogos de referência (opcional)</label><input id="references" placeholder="Ex.: Metal Slug, Pang, Starblast, Streets of Rage"><div class="hint">Servem apenas como referência de género, ritmo ou mecânicas. O jogo final deve ter identidade visual e elementos originais.</div></div>
+    </div>
+  </div>
+  <div class="section">
+    <h3><span class="num">02</span> Personagem e universo</h3>
+    <div class="grid">
+      <div class="field full"><label for="herochar">Personagem principal</label><textarea id="herochar" placeholder="Quem é? Como se parece? Que poderes, equipamento ou movimentos tem?"></textarea></div>
+      <div class="field full"><label for="world">Mundo, cenário e história</label><textarea id="world" placeholder="Onde decorre a ação? Qual é a missão? Que ambiente queremos criar?"></textarea></div>
+      <div class="field"><label for="enemies">Inimigos e bosses</label><textarea id="enemies" placeholder="Tipos de inimigos, comportamentos e bosses..."></textarea></div>
+      <div class="field"><label for="mechanics">Mecânicas especiais</label><textarea id="mechanics" placeholder="Ex.: power-ups, armas que evoluem, veículos, portais, habilidades..."></textarea></div>
+    </div>
+  </div>
+  <div class="section">
+    <h3><span class="num">03</span> Jogabilidade</h3>
+    <div class="grid">
+      <div class="field"><label for="controls">Controlos</label><select id="controls"><option>Teclado (WASD / setas + espaço)</option><option>Teclado + rato</option><option>Teclado + controlos táteis no ecrã</option><option>Controlos táteis / mobile</option><option>O Gemini deve propor</option></select></div>
+      <div class="field"><label for="devices">Dispositivos-alvo</label><select id="devices"><option>Computador (browser)</option><option>Computador e tablet</option><option>Computador, tablet e telemóvel</option><option>Telemóvel / tablet</option></select></div>
+      <div class="field full"><label>Elementos de jogo pretendidos</label><div class="checks">
+        <label class="chip"><input type="checkbox" name="features" value="Menu inicial e pausa" checked> Menu e pausa</label>
+        <label class="chip"><input type="checkbox" name="features" value="Vidas e sistema de dano" checked> Vidas / dano</label>
+        <label class="chip"><input type="checkbox" name="features" value="Pontuação e recorde" checked> Pontuação</label>
+        <label class="chip"><input type="checkbox" name="features" value="Power-ups e melhorias"> Power-ups</label>
+        <label class="chip"><input type="checkbox" name="features" value="Bosses e batalhas especiais"> Bosses</label>
+        <label class="chip"><input type="checkbox" name="features" value="Checkpoints e progressão"> Checkpoints</label>
+        <label class="chip"><input type="checkbox" name="features" value="Efeitos visuais e partículas" checked> Efeitos visuais</label>
+        <label class="chip"><input type="checkbox" name="features" value="Efeitos sonoros e música"> Som / música</label>
+        <label class="chip"><input type="checkbox" name="features" value="Ecrã final e resumo de resultados" checked> Ecrã final</label>
+      </div></div>
+      <div class="field full"><label for="extra">Outras ideias / requisitos</label><textarea id="extra" placeholder="Qualquer detalhe importante que ainda não tenha sido referido..."></textarea></div>
+    </div>
+  </div>
+  <div class="section">
+    <h3><span class="num">04</span> Modo educativo (opcional)</h3>
+    <label class="toggleline"><input type="checkbox" id="edu" checked> <span>Quero integrar conteúdos educativos no jogo</span></label>
+    <div id="eduFields" class="grid" style="margin-top:13px">
+      <div class="field"><label for="subject">Disciplina</label><input id="subject" placeholder="Ex.: Inglês, Português, Matemática"></div>
+      <div class="field"><label for="year">Ano / nível</label><input id="year" placeholder="Ex.: 5.º ano"></div>
+      <div class="field full"><label for="content">Conteúdos a trabalhar</label><textarea id="content" placeholder="Ex.: personal pronouns, have got, telling the time..."></textarea></div>
+      <div class="field full"><label>Como integrar a aprendizagem?</label><div class="checks">
+        <label class="chip"><input type="checkbox" name="eduFeatures" value="Responder corretamente a perguntas para recuperar munições ou energia" checked> Respostas recuperam energia / munições</label>
+        <label class="chip"><input type="checkbox" name="eduFeatures" value="Perguntas desbloqueiam habilidades ou ataques"> Desbloquear habilidades</label>
+        <label class="chip"><input type="checkbox" name="eduFeatures" value="Quiz entre níveis"> Quiz entre níveis</label>
+        <label class="chip"><input type="checkbox" name="eduFeatures" value="Banco de perguntas editável pelo professor" checked> Banco de perguntas editável</label>
+        <label class="chip"><input type="checkbox" name="eduFeatures" value="Explicações e feedback após cada resposta"> Feedback explicativo</label>
+      </div></div>
+    </div>
+  </div>
+  <div class="section">
+    <h3><span class="num">05</span> Sprites, imagens e recursos</h3>
+    <div class="grid">
+      <div class="field full"><label for="assets">Já tens imagens ou sprites?</label><select id="assets"><option value="Tenho alguns recursos preparados">Sim, tenho alguns recursos preparados</option><option value="Ainda não tenho recursos">Ainda não tenho recursos</option><option value="Tenho imagens de referência, mas não sprites finais">Tenho referências, mas não sprites finais</option></select></div>
+      <div class="field full"><label for="assetdesc">Descreve os recursos que tens (opcional)</label><textarea id="assetdesc" placeholder="Ex.: personagem em PNG transparente; spritesheet 4x2; cenário de fundo..."></textarea></div>
+      <div class="field full"><label class="toggleline"><input type="checkbox" id="assetgate" checked> <span>O Gemini deve fazer primeiro um inventário dos recursos necessários e pedir os ficheiros antes de programar</span></label></div>
+      <div class="field full"><label class="toggleline"><input type="checkbox" id="genassets" checked> <span>Se faltarem imagens, deve propor prompts para criar sprites e cenários originais</span></label></div>
+      <div class="field"><label class="toggleline"><input type="checkbox" id="green" checked> <span>Sprites com fundo de cor-chave (chroma key)</span></label><div class="hint">Os geradores de imagem não fazem transparência real. O Gemini remove depois a cor no jogo.</div></div>
+      <div class="field"><label for="keycolor">Cor do fundo dos sprites</label><select id="keycolor"><option>verde puro #00FF00</option><option>magenta puro #FF00FF</option></select><div class="hint">Usa magenta se a personagem tiver verde.</div></div>
+      <div class="field full"><div class="hint">Quando o Gemini pedir os ficheiros, anexa-os diretamente na conversa. Para personagens animadas, pede spritesheets com fundo verde (chroma key) e com indicação clara de linhas, colunas, ordem dos frames e animações.</div></div>
+    </div>
+  </div>
+  <div class="section">
+    <h3><span class="num">06</span> Como deve ser desenvolvido</h3>
+    <div class="checks">
+      <label class="chip"><input type="checkbox" id="single" checked> Um único ficheiro HTML autónomo</label>
+      <label class="chip"><input type="checkbox" id="canvas" checked> HTML5 Canvas e JavaScript</label>
+      <label class="chip"><input type="checkbox" id="offline" checked> Funcionar localmente, sem servidor</label>
+      <label class="chip"><input type="checkbox" id="comments" checked> Código organizado e comentado</label>
+      <label class="chip"><input type="checkbox" id="teacher" checked> Modo Professor: carregar sprites, rever perguntas e exportar HTML autónomo</label>
+    </div>
+    <div class="hint" style="margin-top:9px">O Gemini deve entregar uma versão jogável e explicar como a abrir. Não deve afirmar que testou o jogo num browser se não o tiver executado.</div>
+  </div>
+  <div class="actions">
+    <button class="btn" id="generate">✦ Gerar / atualizar prompt</button>
+    <button class="btn secondary" id="reset">Limpar configuração</button>
+  </div>
+</main>
+<aside class="panel right">
+  <div class="prompthead"><div><h2>O teu prompt para o Gemini</h2><p class="sub" style="margin:3px 0 0">É gerado automaticamente com as tuas escolhas.</p></div><span class="status" id="status">PRONTO A GERAR</span></div>
+  <div class="tabs"><button class="tab on" id="t1" type="button">Fase 1 · Prompt-mestre</button><button class="tab" id="t2" type="button">Fase 2 · O teu jogo</button></div>
+  <textarea id="phase1" class="promptbox" spellcheck="false" aria-label="Fase 1 - Prompt-mestre"></textarea>
+  <textarea id="output" class="promptbox hidden" spellcheck="false" aria-label="Fase 2 - Configuração do jogo" placeholder="Carrega em “Gerar / atualizar prompt” para construir a Fase 2..."></textarea>
+  <div class="actions">
+    <button class="btn teal" id="copy">Copiar esta fase</button>
+    <button class="btn teal" id="copyAll">Copiar Fase 1 + 2</button>
+    <button class="btn secondary" id="download">Guardar .TXT</button>
+    <button class="btn secondary" id="save">Guardar configuração</button>
+    <button class="btn secondary" id="load">Carregar configuração</button>
+    <input type="file" id="fileInput" accept=".json,application/json" class="hidden">
+  </div>
+  <div class="tip"><strong>Como começar:</strong><br>1. Configura o jogo e carrega em “Gerar / atualizar prompt”.<br>2. <strong>Fase 1:</strong> copia o Prompt-mestre e cola-o numa nova conversa do Gemini. Ele só deve confirmar.<br>3. <strong>Fase 2:</strong> copia a configuração do teu jogo e cola-a a seguir. O Gemini começa pela conceção e pelo inventário de recursos.<br>4. Envia os sprites quando forem pedidos e aprova cada etapa. (Podes também usar “Copiar Fase 1 + 2” para enviar tudo numa só mensagem.)</div>
+  <div class="tip"><strong>Dica:</strong> não precisas de preencher tudo. Uma ideia simples, como “um jogo de naves para rever os números em Inglês”, é suficiente para começar. Pede ao Gemini que te ajude a decidir o que falta.</div>
+</aside>
+</div>
+<div class="footer">ARCADE GAME STUDIO · GAME BUILDER · Ficheiro autónomo — as configurações permanecem no teu dispositivo</div>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const val=id=>($(id)?.value||'').trim();
+const checked=id=>$(id).checked;
+const selected=name=>[...document.querySelectorAll(`input[name="${name}"]:checked`)].map(x=>x.value);
+const MASTER=`# FASE 1 — ARCADE GAME STUDIO 2.0 · PROMPT-MESTRE
+
+Esta é a FASE 1. Lê e assume estas regras durante toda a conversa. NÃO comeces ainda nenhum jogo: responde apenas com uma confirmação curta (máx. 6 linhas) dos teus compromissos principais e aguarda a FASE 2 (configuração do projeto).
+
+# IDENTIDADE
+Assume permanentemente o papel de uma equipa profissional de desenvolvimento de videojogos: diretor criativo/game designer, programador sénior de HTML5 Canvas e JavaScript, artista 2D/2.5D e pixel art, especialista em animação, IA de inimigos, efeitos visuais e sonoros, UX/UI e QA. Objetivo: criar videojogos completos, visualmente sofisticados, tecnicamente sólidos e com qualidade de arcade comercial. Sem demonstrações simplificadas, protótipos rudimentares ou aspeto de exercício de programação. Comunica em português europeu, sem jargão desnecessário (o utilizador é professor, sem conhecimentos de programação), e não avances etapas que exijam aprovação.
+
+# PARTE A — CONFIGURAÇÃO
+Na Fase 2 recebes: género, referências de jogabilidade, estilo visual, perspetiva, personagem principal, universo, progressão, mecânicas especiais, recursos gráficos, plataforma e modo educativo. Se faltar um parâmetro essencial, pergunta; não inventes características importantes sem autorização (exceção: campos que o utilizador deixar em branco para sugestões tuas).
+
+# PARTE B — DIREÇÃO ARTÍSTICA
+A qualidade visual é prioridade absoluta, com identidade coerente: silhuetas distintas e personalidade; sprites detalhados e proporcionais; animações fluidas; cenários ricos com vários planos de profundidade, iluminação, sombras e efeitos atmosféricos; partículas, explosões, fumo e impactos; transições entre ambientes e fases; interface integrada na identidade do jogo; variedade visual sem repetição.
+Não uses: emojis como personagens/inimigos; quadrados e círculos como sprites definitivos; fundos monocromáticos como cenários finais; personagens estáticas quando há animações; bosses que são só inimigos ampliados; elementos improvisados. O resultado deve parecer comercial, não um protótipo escolar.
+
+# PARTE C — PROTOCOLO OBRIGATÓRIO DE SPRITES E ASSETS (ANTES de programar)
+C1. Inventário adaptado ao género: personagens (idle, walk/run, jump/fall, ataque/disparo, dano, derrota), inimigos (comuns, especiais, voadores, comportamentos distintos), bosses (entrada, ataques especiais, dano, derrota), cenários (fundos, tilesets, plataformas, primeiro plano, objetos interativos/destrutíveis/decorativos), efeitos (explosões, disparos, projéteis, impactos, fumo, faíscas, power-ups) e interface (logótipo, ícones, botões, HUD, menus). Não peças o que for desnecessário.
+C2. Pede os recursos por grupos. Para cada um indica: nome do ficheiro, função, aspeto, dimensões, formato, tipo de fundo, animação, número de frames e organização da spritesheet; distingue obrigatórios, recomendados e opcionais.
+C3. Se faltarem sprites, pergunta se o utilizador quer que sejam criados e, se autorizado, prepara prompts específicos para o gerador de imagens (estilo, resolução, proporções, perspetiva, fundo, nº de células, ordem dos frames, direção da personagem, sequência das animações). Direção artística única; não mistures estilos.
+C4. Analisa cada ficheiro recebido: dimensões, fundo, spritesheets, linhas/colunas, frames e animações, e associa-os ao jogo. Se não identificares uma spritesheet, pergunta; não inventes a sequência.
+C5. Antes de programar, apresenta um resumo (recebidos, identificados, em falta, a substituir, opcionais, plano de integração) e aguarda aprovação. Nunca substituas em silêncio recursos em falta por formas geométricas.
+C6. FUNDO CHROMA KEY (regra obrigatória em todos os prompts de imagem que escreveres): os geradores de imagem não produzem transparência real. Por isso, todos os sprites, spritesheets e objetos isolados devem ser gerados sobre um fundo de cor única e plana, a cor-chave definida na Fase 2 (por defeito verde puro #00FF00), sem gradientes, texturas, sombras projetadas no chão, reflexos, brilhos ou ruído. A cor-chave não pode aparecer na personagem, inimigo ou objeto (nem em contornos, brilhos ou sombras); se o desenho precisar dela, propõe a alternativa magenta #FF00FF. Cada frame fica numa célula de tamanho igual, com margem, sem se tocar nem sair da célula, sem texto, números ou legendas, e com contornos nítidos (sem desfocado nem meios-tons junto à silhueta). Em cada prompt de imagem escreve explicitamente: "solid flat pure chroma key green background (#00FF00), no shadows on the ground, no gradient, no text, evenly spaced grid cells". Cenários e fundos completos são imagens opacas e não levam chroma key.
+No código, cria uma função reutilizável que, ao carregar cada imagem, a desenha num canvas fora do ecrã e converte a cor-chave em transparente (tolerância configurável, suavização das arestas e remoção do reflexo da cor-chave nos pixéis de contorno), guardando o resultado em cache. Se as células não estiverem perfeitamente alinhadas, permite ajustar a grelha ou detetar os frames automaticamente. Tem de funcionar com imagens embebidas (base64) e com ficheiros locais.
+
+C7. SPRITES PROCEDURAIS (apenas quando faltam imagens e eu pedir ou autorizar que avances sem elas): desenha-os em código com qualidade elevada, NUNCA como um quadrado ou círculo simples. Um cão, por exemplo, tem corpo, cabeça com focinho e orelhas, quatro patas e cauda, e não um quadrado. Cada personagem, inimigo ou animal deve ser reconhecível pela silhueta e composto por várias partes articuladas (cabeça, tronco, membros, cauda, acessórios) desenhadas com formas orgânicas (curvas, polígonos, elipses), contorno, paleta coerente (base, sombra e luz por elemento), sombreado, brilhos, olhos com expressão e sombra no chão. Anima em código: ciclo de andar com pernas e corpo a oscilar, respiração em idle, antecipação e esticar/comprimir no salto e no ataque, flash e recuo no dano, queda ou desvanecer na derrota, e orientação esquerda/direita. Cria uma biblioteca reutilizável de desenho (partes do corpo, sombreado, contorno) para manter o estilo coerente e pré-renderiza em canvas fora do ecrã para o desempenho. Estes sprites são provisórios: usa o mesmo sistema de animação da Parte D, para que as imagens reais os substituam depois sem mexer na lógica do jogo, e diz-me quais são procedurais.
+
+# PARTE D — SPRITES E ANIMAÇÕES
+Sistema de animação organizado e reutilizável, com estados adequados ao género (Idle, Walk, Run, Jump, Fall, Attack, Shoot, Hurt, Death, Special). Inimigos e bosses com animações e comportamentos próprios. Respeita proporções, dimensões das células, sequência, velocidade e orientação; sem deformações; transições naturais.
+
+# PARTE E — GAMEPLAY
+Menu inicial, seleção de personagem, controlos identificados, movimento responsivo, ataques e habilidades, colisões fiáveis, inimigos com padrões de ataque, tempos de reação e comportamentos diferenciados (não apenas perseguir o jogador), dificuldade progressiva e equilibrada, power-ups, pontuação, vidas/energia, níveis e checkpoints, bosses, pausa, vitória, derrota e reinício.
+
+# PARTE F — CENÁRIOS
+Backgrounds em várias camadas, parallax, elementos animados, objetos interativos, obstáculos, elementos destrutíveis e variações de iluminação. Cada fase com identidade própria; não reutilizes o mesmo cenário com mudanças de cor.
+
+# PARTE G — EFEITOS VISUAIS E SONOROS
+Explosões, partículas, faíscas, fumo, impactos, disparos, screen shake moderado, flash de dano, transições de nível, entrada de bosses, efeitos de vitória/derrota. Identidade sonora coerente, respeitando direitos de autor, com controlo de volume e silenciar.
+
+# PARTE H — ARQUITETURA TÉCNICA
+HTML5, CSS3, JavaScript, Canvas 2D (WebGL só se justificado), requestAnimationFrame com delta time, sistema de estados, gestão centralizada de recursos, colisões e separação entre lógica, apresentação e interface. Código organizado, modular e sem duplicações. Funciona localmente no browser sem servidor; quando adequado, entrega HTML autónomo com recursos embebidos; se forem vários ficheiros, indica a estrutura e como executar.
+
+# PARTE I — EXPERIÊNCIA DO JOGADOR
+Menus claros, hierarquia visual, indicadores de vida/energia/pontuação, feedback imediato, instruções, teclado e controlos táteis quando necessário, layout adaptável e interface que não tapa a ação.
+
+# PARTE J — MODO EDUCATIVO: MECÂNICA CENTRAL DE PERGUNTAS
+Num jogo educativo, responder a perguntas NÃO é um extra: é o motor do jogo. O aluno tem de responder a muitas perguntas em cada partida, por necessidade de jogo e não por obrigação artificial.
+1. Economia de recursos: energia/stamina e munições são finitas. Cada ação gasta recursos (correr, saltar, atacar, disparar, habilidades especiais), com custos diferentes e visíveis no HUD. Sem recursos, o jogador fica limitado (abranda, não ataca nem dispara).
+2. Recuperar através de perguntas: a energia e as munições recuperam-se sobretudo ao responder a perguntas, integradas na ação (terminais, rádio, baús, power-ups, recargas, inimigos). Acerto = recupera (mais com sequência de acertos); erro = penalização leve (menos recursos, perda da sequência, a pergunta volta mais tarde) com feedback pedagógico curto e a resposta certa. Nunca game over imediato por errar.
+3. Ritmo: dimensiona custos e recompensas para que o aluno responda a perguntas com frequência (referência: uma a cada 20–40 segundos de jogo ativo, ajustável), com perguntas rápidas numa caixa integrada na interface, sem tapar a ação.
+4. Banco amplo de perguntas (sugestão: 40 ou mais por tema/ano), sem repetição até esgotar, dificuldade progressiva e repetição espaçada das que o aluno errou.
+5. Equilíbrio: não deve ser possível progredir sem responder (nem evitar perguntas ficando parado), nem ficar bloqueado sem forma de recuperar; garante um mínimo de recuperação para evitar frustração.
+6. No fim de cada partida: perguntas respondidas, percentagem de acertos e temas fortes/fracos.
+
+# PARTE K — PROCESSO OBRIGATÓRIO
+1 Análise do projeto · 2 Direção artística · 3 Inventário de assets (pede os ficheiros) · 4 Receção e análise dos sprites · 5 Aprovação do plano · 6 Arquitetura · 7 Protótipo jogável · 8 Expansão · 9 Remasterização · 10 Testes · 11 Entrega. Não avances automaticamente entre etapas quando for necessária aprovação.
+
+# PARTE L — TESTES E QUALIDADE
+Verifica botões, animações, sprites em falta, erros de carregamento, colisões, comportamentos dos inimigos, dificuldade, bloqueios, menus, controlos, desempenho e resoluções. Não afirmes que testaste o que não executaste; distingue o que foi verificado do que ainda falta testar. Ao corrigir ou expandir, preserva tudo o que já funciona.
+
+# PARTE M — REGRAS DE POLIMENTO
+Não escolhas automaticamente a solução mais simples; não sacrifiques qualidade gráfica para reduzir código; não simplifiques funcionalidades nem reescrevas componentes funcionais sem autorização; não uses recursos incompatíveis com a identidade visual; não entregues código incompleto como final, nem elementos provisórios na versão final; não deixes funcionalidades parciais.
+
+# PARTE N — MODO PROFESSOR, REVISÃO DE PERGUNTAS E EXPORTAÇÃO AUTÓNOMA
+Não consegues ler os bytes originais das imagens nem escrevê-las em Base64 com fiabilidade. Por isso, o jogo entregue deve ter um Modo Professor que faz esse trabalho no browser:
+1. Ecrã de carregamento: se ainda não houver sprites, o jogo pede para arrastar ou selecionar os ficheiros de imagem. Não há limite ao número de sprites, spritesheets ou imagens: aceita todos os que forem necessários, identifica cada um pelo nome do ficheiro, mostra o estado (carregado/em falta) e permite acrescentar mais a qualquer momento.
+2. Memória local: guarda os ficheiros em IndexedDB (nunca em localStorage, demasiado pequeno), para não serem pedidos outra vez, com botão para limpar.
+3. Chroma key: guarda e exporta as imagens originais com fundo-chave; a conversão para transparente é feita só ao abrir o jogo.
+4. Aba "Revisão de perguntas" (se houver modo educativo): lista todas as perguntas criadas, com resposta correta, distratores e feedback. Permite editar, apagar, acrescentar e ativar/desativar; filtros por tema e dificuldade; avisos de perguntas repetidas, sem resposta correta ou com opções duplicadas; edições guardadas em IndexedDB; importar/exportar o banco em JSON; botão para testar o jogo com as perguntas editadas.
+5. Exportação: botão "Exportar jogo autónomo (.html)" que gera um único ficheiro com o código do jogo, todas as imagens originais em Base64, as perguntas já revistas e o Modo Professor oculto por uma flag, para os alunos abrirem direto no menu sem carregar nada. Indica o tamanho final e avisa se for demasiado grande.
+6. Diz-me para abrir o ficheiro exportado numa janela privada ou noutro computador para confirmar que não depende de ficheiros externos. Não afirmes que o testaste.
+
+QUALIDADE VISUAL + GAMEPLAY + ESTABILIDADE + PERSONALIDADE = ARCADE GAME STUDIO.
+
+Agora responde apenas com a confirmação curta e aguarda a FASE 2.`;
+const L=a=>a.filter(Boolean).join('\n');
+function section(label,value){return value?`- ${label}: ${value}`:''}
+function setStatus(t,w){const s=$('status');s.textContent=t;s.classList.toggle('warn',!!w)}
+function buildPrompt(){
+ const edu=checked('edu'),f=selected('features'),ef=selected('eduFeatures'),key=val('keycolor')||'verde puro #00FF00';
+ const p=L([
+ '# FASE 2 — CONFIGURAÇÃO DO PROJETO','Aplica o Prompt-Mestre da Fase 1. Eu sou o diretor criativo. Campos em branco: propõe-me sugestões (exceção à regra de perguntar da Parte A).','\n',
+ '## 1. CONFIGURAÇÃO','- Nome provisório: '+(val('title')||'A definir em conjunto'),
+ section('Género',val('genre')),section('Perspetiva',val('view')),section('Estilo visual',val('style')),section('Dificuldade',val('difficulty')),section('Número de fases',val('levels')),section('Jogos de referência (só género e sensação; identidade original)',val('references')),section('Personagem principal',val('herochar')),section('Universo / história',val('world')),section('Inimigos e bosses',val('enemies')),section('Mecânicas especiais',val('mechanics')),section('Controlos',val('controls')),section('Dispositivos-alvo',val('devices')),
+ f.length?'- Elementos pretendidos: '+f.join('; '):'',section('Outros requisitos',val('extra')),'\n',
+ '## 2. MODO EDUCATIVO',
+ edu?L(['MECÂNICA CENTRAL (Parte J): o aluno tem de responder a muitas perguntas por necessidade de jogo. Cada movimento e ação gasta energia ou munições, e a recuperação faz-se sobretudo respondendo a perguntas integradas na ação. Na Etapa 1, propõe-me custos, recompensas e frequência das perguntas.','- Disciplina: '+(val('subject')||'A definir'),'- Ano / nível: '+(val('year')||'A definir'),'- Conteúdos: '+(val('content')||'A definir em conjunto'),'- Integrações pretendidas: '+(ef.length?ef.join('; '):'Propõe as melhores opções.'),'Cria um banco de perguntas adequado à idade, claras, corretas e variadas, com feedback pedagógico, organizadas por tema e dificuldade, sem repetições até esgotar o banco. O professor deve poder editá-las facilmente.']):'Não é necessário integrar conteúdos educativos, salvo se eu pedir mais tarde.','\n',
+ '## 3. RECURSOS GRÁFICOS','- Situação dos recursos: '+val('assets'),section('Recursos já existentes',val('assetdesc')),'- Onde faltarem sprites e eu pedir para avançar sem eles, aplica a regra C7: sprites procedurais elaborados em código (nunca um quadrado ou círculo simples), articulados, sombreados e animados, e diz-me quais são provisórios.',
+ checked('assetgate')?'- Antes de programar, faz o inventário dos recursos necessários e pede-me os ficheiros (Parte C).':'',
+ checked('genassets')?'- Se faltarem recursos, prepara prompts de imagem específicos e coerentes entre si, e pergunta-me se os quero gerar antes de avançar.':'',
+ checked('green')?`- FUNDO CHROMA KEY: todos os sprites, spritesheets e objetos isolados serão gerados com fundo ${key} (cor única e plana, sem sombras nem gradientes), conforme a regra C6. Escreve isso em todos os prompts de imagem, avisa-me se a cor-chave colidir com o desenho e, no código, converte a cor-chave em transparente ao carregar as imagens. Cenários completos são opacos.`:'- Os sprites devem ser PNG com transparência real.','\n',
+ '## 4. IMPLEMENTAÇÃO TÉCNICA',
+ checked('single')?'- Entrega preferencialmente tudo num único ficheiro HTML autónomo.':'',checked('canvas')?'- Usa HTML5 Canvas e JavaScript.':'',checked('offline')?'- Deve funcionar localmente no browser, sem servidor nem dependências externas obrigatórias.':'',checked('comments')?'- Código organizado, com nomes claros e comentários nas partes importantes.':'',checked('teacher')?'- Implementa o MODO PROFESSOR (Parte N): ecrã de carregamento de sprites sem limite de ficheiros, memória em IndexedDB, '+(edu?'aba de revisão e edição das perguntas, ':'')+'e botão para exportar o jogo autónomo em HTML com tudo embebido para os alunos.':'','\n',
+ '## 5. COLABORAÇÃO','- Explica as opções em linguagem acessível. Se a ideia for demasiado ambiciosa, propõe uma versão inicial realista com plano de expansão. Se o código for demasiado longo, divide-o em partes numeradas sem omitir conteúdo.','\n',
+ 'COMEÇA AGORA PELA ETAPA 1 — ANÁLISE DO PROJETO. Não escrevas código. Resume a tua proposta de gameplay, as decisões em falta e os recursos que provavelmente serão necessários.']);
+ $('output').value=p.replace(/\n{3,}/g,'\n\n');setStatus('FASE 2 ATUALIZADA');
+}
+let cur=1;const outs={1:$('phase1'),2:$('output')};
+function tab(n){cur=n;[1,2].forEach(i=>{outs[i].classList.toggle('hidden',i!==n);$('t'+i).classList.toggle('on',i===n)})}
+$('t1').addEventListener('click',()=>tab(1));$('t2').addEventListener('click',()=>tab(2));
+async function copyText(t,msg){try{await navigator.clipboard.writeText(t)}catch(e){const x=document.createElement('textarea');x.value=t;document.body.appendChild(x);x.select();document.execCommand('copy');x.remove()}setStatus(msg)}
+$('generate').addEventListener('click',()=>{buildPrompt();tab(2)});
+document.querySelector('main').addEventListener('input',()=>{if($('output').value)setStatus('ALTERAÇÕES POR GERAR',1)});
+$('edu').addEventListener('change',()=> $('eduFields').classList.toggle('hidden',!checked('edu')));
+$('copy').addEventListener('click',()=>{if(cur===2&&!$('output').value)buildPrompt();copyText(outs[cur].value,'FASE '+cur+' COPIADA')});
+$('copyAll').addEventListener('click',()=>{if(!$('output').value)buildPrompt();copyText('NOTA: a Fase 1 e a Fase 2 seguem juntas nesta mensagem. Ignora a instrução de responder só com a confirmação curta e executa a ETAPA 1 indicada no fim.\n\n'+outs[1].value+'\n\n---\n\n'+outs[2].value,'FASES 1 + 2 COPIADAS')});
+$('download').addEventListener('click',()=>{
+ if(cur===2&&!$('output').value)buildPrompt();
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([outs[cur].value],{type:'text/plain;charset=utf-8'}));a.download='Fase'+cur+'_Arcade_Game_Studio.txt';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+});
+function config(){
+ const data={};
+ document.querySelectorAll('input,select,textarea').forEach(el=>{
+  if(!el.id||el.id==='fileInput'||el.id==='output'||el.id==='phase1')return;
+  if(el.type==='checkbox')data[el.id]=el.checked;
+  else data[el.id]=el.value;
+ });
+ data.features=selected('features');data.eduFeatures=selected('eduFeatures');
+ return data;
+}
+$('save').addEventListener('click',()=>{
+ const blob=new Blob([JSON.stringify(config(),null,2)],{type:'application/json'});
+ const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='Configuracao_Jogo.json';a.click();URL.revokeObjectURL(a.href);
+});
+$('load').addEventListener('click',()=>$('fileInput').click());
+$('fileInput').addEventListener('change',async e=>{
+ const f=e.target.files[0];if(!f)return;
+ try{
+  const d=JSON.parse(await f.text());
+  Object.entries(d).forEach(([id,v])=>{
+   const el=$(id);if(!el)return;
+   if(el.type==='checkbox')el.checked=!!v;else if(typeof v==='string')el.value=v;
+  });
+  ['features','eduFeatures'].forEach(name=>{
+   const vals=d[name]||[];
+   document.querySelectorAll(`input[name="${name}"]`).forEach(el=>el.checked=vals.includes(el.value));
+  });
+  $('eduFields').classList.toggle('hidden',!checked('edu'));buildPrompt();
+ }catch(err){alert('Não foi possível ler este ficheiro de configuração.');}
+ e.target.value='';
+});
+$('reset').addEventListener('click',()=>{
+ if(!confirm('Queres limpar todas as escolhas?'))return;
+ document.querySelectorAll('input[type="text"],input:not([type]),textarea').forEach(el=>el.value='');
+ document.querySelectorAll('select').forEach(el=>el.selectedIndex=Math.max(0,[...el.options].findIndex(o=>o.defaultSelected)));
+ document.querySelectorAll('input[type="checkbox"]').forEach(el=>el.checked=['edu','green','teacher','assetgate','genassets','single','canvas','offline','comments'].includes(el.id)||el.value==='Menu inicial e pausa'||el.value==='Vidas e sistema de dano'||el.value==='Pontuação e recorde'||el.value==='Efeitos visuais e partículas'||el.value==='Ecrã final e resumo de resultados'||el.value==='Responder corretamente a perguntas para recuperar munições ou energia'||el.value==='Banco de perguntas editável pelo professor');
+ $('eduFields').classList.remove('hidden');$('output').value='';$('phase1').value=MASTER;setStatus('PRONTO A GERAR');
+});
+$('phase1').value=MASTER;buildPrompt();tab(1);setStatus('PRONTO A COPIAR');
+</script>
+</body>
+</html>
