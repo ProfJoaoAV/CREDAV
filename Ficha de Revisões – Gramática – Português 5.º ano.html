@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<title>Ficha de Revisões – Gramática – Português 5.º ano</title>
+<meta name="claude:search" content="Ficha interativa de gramática de Português para o 5.º ano: classificação de palavras quanto às sílabas e à sílaba tónica, feminino e plural de nomes, palavra intrusa e subclasses de determinantes. Os alunos respondem e o ecrã corrige e dá a pontuação. Parecida com um teste ou quiz escolar.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#f4f6fb;--card:#fff;--ink:#1c2333;--mut:#5a6479;--pri:#3556d8;--ok:#237a3b;--okb:#e5f5e9;--bad:#b82525;--badb:#fcebeb;--line:#d9deea;--tag:#fff1c9;--tagi:#7a5a00;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121620;--card:#1b2130;--ink:#e8ecf5;--mut:#9aa5bd;--pri:#7f9bff;--ok:#6fd48a;--okb:#16301f;--bad:#ff8f8f;--badb:#3a1c1c;--line:#2e3649;--tag:#41330a;--tagi:#f3d27a}}
+:root[data-theme="dark"]{--bg:#121620;--card:#1b2130;--ink:#e8ecf5;--mut:#9aa5bd;--pri:#7f9bff;--ok:#6fd48a;--okb:#16301f;--bad:#ff8f8f;--badb:#3a1c1c;--line:#2e3649;--tag:#41330a;--tagi:#f3d27a}
+html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 70px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--card);border-bottom:1px solid var(--line);padding:8px 16px;display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+header.top b{font-size:15px}
+#score{font-weight:700;color:var(--pri)}
+main{max-width:860px;margin:0 auto;padding:16px}
+h1{font-size:22px;margin:8px 0 2px}
+.sub{color:var(--mut);margin:0 0 12px}
+.id{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:8px;margin-bottom:16px}
+.id label{font-size:12px;color:var(--mut);display:block}
+input[type=text]{width:100%;padding:7px 9px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:inherit}
+section.ex{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:16px}
+section.ex h2{font-size:17px;margin:0 0 10px}
+.n{display:inline-block;background:var(--pri);color:var(--bg);border-radius:50%;width:26px;height:26px;text-align:center;line-height:26px;font-size:14px;margin-right:6px}
+.tg{background:var(--tag);color:var(--tagi);font-size:11px;border-radius:6px;padding:1px 6px;margin-left:6px;vertical-align:middle}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%}
+th,td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:center}
+th{font-size:13px}
+td:first-child,th:first-child{text-align:left}
+td input{width:20px;height:20px;accent-color:var(--pri)}
+.row{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:7px 8px;border-bottom:1px solid var(--line);border-radius:8px}
+.row .w{min-width:110px;font-weight:600}
+.row input[type=text]{width:170px}
+.chip{border:1px solid var(--line);border-radius:999px;padding:4px 12px;cursor:pointer;display:inline-flex;gap:6px;align-items:center}
+.chip input{accent-color:var(--pri)}
+select{padding:7px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit}
+.ok{background:var(--okb)}.bad{background:var(--badb)}
+.fb{font-size:14px;font-weight:600}
+.ok .fb{color:var(--ok)}.bad .fb{color:var(--bad)}
+.why{display:block;width:100%;font-weight:400;font-size:13px;color:var(--mut)}
+.bar{display:flex;gap:8px;align-items:center;margin-top:12px;flex-wrap:wrap}
+button{font:inherit;border:0;border-radius:10px;padding:8px 16px;background:var(--pri);color:var(--bg);cursor:pointer;font-weight:600}
+button.sec{background:transparent;color:var(--pri);border:1px solid var(--pri)}
+.res{font-weight:700}
+#fim{text-align:center;font-size:20px}
+@media(max-width:560px){.id{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<header class="top"><b>Gramática · Português 5.º ano</b><span id="score">Pontuação: –</span></header>
+<main>
+<h1>Ficha de Revisões – Gramática</h1>
+<p class="sub">Responde a cada exercício e clica em «Verificar». No fim, vê o teu resultado.</p>
+<div id="exs"></div>
+<section class="ex" id="fim">
+<div class="bar" style="justify-content:center"><button id="all">Corrigir tudo</button><button class="sec" id="reset">Recomeçar</button></div>
+<p id="final" class="res"></p>
+<p><b>BOM TRABALHO!</b></p>
+</section>
+</main>
+<script>
+// Terceiro valor = 1 marca as alíneas acrescentadas ao teste original.
+const EX=[
+{t:'Classifica, quanto ao número de sílabas, as palavras.',k:'grid',cols:['Monossílabo','Dissílabo','Trissílabo','Polissílabo'],
+ rows:[['junho',1],['escola',2],['gel',0],['laboratório',3],['surpresa',2],['caderno',2,1],['mar',0,1],['computador',3,1]]},
+{t:'Classifica, quanto à posição da sílaba tónica, as palavras.',k:'grid',cols:['Aguda','Grave','Esdrúxula'],
+ rows:[['diretor',0],['tónica',2],['contas',1],['intervalo',1],['esferográfica',2],['jardim',0,1],['árvore',2,1],['caneta',1,1]]},
+{t:'Escreve o feminino dos nomes seguintes.',k:'text',
+ rows:[['cantor','cantora'],['irmão','irmã'],['freguês','freguesa'],['leão','leoa'],['juiz','juíza'],['europeu','europeia'],['professor','professora',1],['ator','atriz',1],['rei','rainha',1]]},
+{t:'Escreve o plural dos nomes seguintes.',k:'text',
+ rows:[['bombom','bombons'],['pão','pães'],['jardim','jardins'],['pincel','pincéis'],['função','funções'],['lençol','lençóis'],['animal','animais',1],['mão','mãos',1],['cidadão','cidadãos',1]]},
+{t:'Descobre a palavra intrusa em cada alínea.',k:'pick',
+ rows:[[['um','uma','uns','aquele'],3,'«Aquele» é demonstrativo; as outras são artigos indefinidos.'],
+ [['a','as','esse','os'],2,'«Esse» é demonstrativo; as outras são artigos definidos.'],
+ [['este','aquela','essas','meu'],3,'«Meu» é possessivo; as outras são demonstrativos.'],
+ [['aquelas','minhas','seus','nosso'],0,'«Aquelas» é demonstrativo; as outras são possessivos.'],
+ [['que','vossas','quais','qual'],1,'«Vossas» é possessivo; as outras são interrogativos.'],
+ [['o','a','os','uma'],3,'«Uma» é artigo indefinido; as outras são artigos definidos.',1],
+ [['este','esse','aquele','nossa'],3,'«Nossa» é possessivo; as outras são demonstrativos.',1],
+ [['meu','tua','seu','esta'],3,'«Esta» é demonstrativo; as outras são possessivos.',1]]},
+{t:'Faz corresponder cada determinante destacado à subclasse a que pertence.',k:'match',
+ opts:['Artigo definido','Artigo indefinido','Demonstrativo','Possessivo','Interrogativo'],
+ rows:[['Ontem comprei <b>uns</b> óculos novos.',1],['Espero que o <b>meu</b> irmão traga a encomenda.',3],['Todos fizeram <b>a</b> tarefa rapidamente.',0],['<b>Que</b> gelado escolheste?',4],['<b>Aqueles</b> jogos são engraçados.',2],
+ ['<b>Estas</b> canetas são minhas.',2,1],['Comi <b>umas</b> bolachas ao lanche.',1,1],['<b>Quais</b> filmes viste?',4,1]]}
+];
+const L='ABCDEFGHIJ',res={};
+const norm=s=>s.trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+const tag=()=>'';
+function build(){
+ res_clear();
+ document.getElementById('exs').innerHTML=EX.map((e,i)=>{
+  let b='';
+  if(e.k==='grid'){
+   b='<div class="scroll"><table><tr><th></th>'+e.cols.map(c=>`<th>${c}</th>`).join('')+'<th></th></tr>'+
+   e.rows.map((r,j)=>`<tr class="row" id="r${i}_${j}" style="display:table-row"><td>${L[j].toLowerCase()}. ${r[0]}${tag(r[2])}</td>`+
+   e.cols.map((c,k)=>`<td><input type="radio" name="e${i}_${j}" value="${k}" aria-label="${c}"></td>`).join('')+'<td class="fb"></td></tr>').join('')+'</table></div>';
+  }else if(e.k==='text'){
+   b=e.rows.map((r,j)=>`<div class="row" id="r${i}_${j}"><span class="w">${L[j].toLowerCase()}. ${r[0]}</span>→ <input type="text" id="t${i}_${j}" autocomplete="off" autocapitalize="off" spellcheck="false">${tag(r[2])}<span class="fb"></span></div>`).join('');
+  }else if(e.k==='pick'){
+   b=e.rows.map((r,j)=>`<div class="row" id="r${i}_${j}"><span class="w">${L[j].toLowerCase()}.</span>`+
+   r[0].map((w,k)=>`<label class="chip"><input type="radio" name="e${i}_${j}" value="${k}">${w}</label>`).join('')+tag(r[3])+'<span class="fb"></span><span class="why"></span></div>').join('');
+  }else{
+   b=e.rows.map((r,j)=>`<div class="row" id="r${i}_${j}"><span class="w" style="min-width:0;font-weight:400"><b>(${L[j]})</b> ${r[0]}${tag(r[2])}</span><select id="s${i}_${j}"><option value="">–</option>`+e.opts.map((o,k)=>`<option value="${k}">${k+1}. ${o}</option>`).join('')+'</select><span class="fb"></span></div>').join('');
+  }
+  return `<section class="ex"><h2><span class="n">${i+1}</span>${e.t}</h2>${b}<div class="bar"><button data-i="${i}">Verificar</button><span class="res" id="m${i}"></span></div></section>`;
+ }).join('');
+ document.querySelectorAll('button[data-i]').forEach(x=>x.onclick=()=>check(+x.dataset.i));
+}
+function res_clear(){for(const k in res)delete res[k];upd();}
+function mark(row,ok,txt){row.classList.remove('ok','bad');row.classList.add(ok?'ok':'bad');row.querySelector('.fb').textContent=ok?'✓':'✗ '+txt;}
+function check(i){
+ const e=EX[i];let s=0;
+ e.rows.forEach((r,j)=>{
+  const row=document.getElementById(`r${i}_${j}`);let ok=false,fix='',ans;
+  if(e.k==='grid'){const c=document.querySelector(`input[name=e${i}_${j}]:checked`);ok=!!c&&+c.value===r[1];fix=e.cols[r[1]];}
+  else if(e.k==='pick'){const c=document.querySelector(`input[name=e${i}_${j}]:checked`);ok=!!c&&+c.value===r[1];fix=r[0][r[1]];row.querySelector('.why').textContent=ok?'':r[2];}
+  else if(e.k==='match'){const v=document.getElementById(`s${i}_${j}`).value;ok=v!==''&&+v===r[1];fix=(r[1]+1)+'. '+e.opts[r[1]];}
+  else{const v=document.getElementById(`t${i}_${j}`).value;ans=r[1];ok=v.trim().toLowerCase()===ans;fix=ans;
+   if(!ok&&v&&norm(v)===norm(ans))fix=ans+' (atenção aos acentos)';}
+  if(ok)s++;
+  mark(row,ok,fix);
+ });
+ res[i]={s,n:e.rows.length};
+ document.getElementById('m'+i).textContent=`${s} / ${e.rows.length}`;
+ upd();
+}
+function upd(){
+ let s=0,n=0;for(const k in res){s+=res[k].s;n+=res[k].n;}
+ const done=Object.keys(res).length;
+ document.getElementById('score').textContent=done?`Pontuação: ${s} / ${n}`:'Pontuação: –';
+ const f=document.getElementById('final');
+ f.textContent=done===EX.length?`Resultado final: ${s} / ${n} (${Math.round(100*s/n)}%)`:'';
+}
+document.getElementById('all').onclick=()=>{EX.forEach((_,i)=>check(i));document.getElementById('final').scrollIntoView({behavior:'smooth',block:'center'});};
+document.getElementById('reset').onclick=build;
+build();
+</script>
+</body>
+</html>
