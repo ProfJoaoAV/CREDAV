@@ -41,7 +41,16 @@ button.pri{background:#e8665a;color:#fff;border-color:#e8665a;font-weight:700}
 .chips i{font-style:normal;color:var(--mu);margin-right:3px}
 .dot{display:inline-block;width:11px;height:11px;border-radius:50%;border:1px solid #0004;margin-right:6px}
 ul{margin:2px 0 0;padding-left:4px;list-style:none}.off{color:var(--mu);font-style:italic}
-@media print{.ctl,#timer,.lk{display:none!important}
+.tabs{display:flex;gap:6px;margin-bottom:12px}.tabs button{font-weight:700;padding:8px 16px}.tabs .on,.sub .on{background:#e8665a;color:#fff;border-color:#e8665a}
+.sub{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}#hpw{display:block;margin-bottom:8px;color:var(--mu)}
+#subc{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:6px 14px 14px}
+#subc h3{color:#e8665a;margin:14px 0 6px}.vg{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:6px}
+.w{background:var(--pill);border-radius:10px;padding:6px 10px;display:flex;flex-direction:column}.w span{color:var(--mu);font-size:.9rem}
+.hide .w span{filter:blur(6px);cursor:pointer}.hide .w span.s{filter:none}
+table{border-collapse:collapse;width:100%;margin:6px 0 10px;font-size:.95rem}th,td{border:1px solid var(--bd);padding:5px 8px;text-align:left}th{background:var(--pill)}
+.ex{background:var(--bg);border-left:4px solid #4f9d42;padding:6px 10px;margin:6px 0;border-radius:6px}
+.mz{border-left:5px solid var(--c);padding:4px 12px;margin:8px 0;background:var(--bg);border-radius:6px}.mz b{color:var(--c)}.go{margin-top:14px}
+@media print{.tabs,.ctl,#timer,.lk{display:none!important}
 :root:not([data-theme="light"]),:root[data-theme="dark"]{--bg:#fff;--card:#fff;--tx:#000;--mu:#444;--bd:#ccc;--pill:#eee}
 .main{grid-template-columns:200px 1fr}#cards{grid-template-columns:1fr 1fr}.z,.fig{break-inside:avoid}}
 </style>
@@ -51,7 +60,9 @@ ul{margin:2px 0 0;padding-left:4px;list-style:none}.off{color:var(--mu);font-sty
 <body>
 <div class="wrap">
 <header><h1>🎲 Character Generator</h1><p>Look at the character · Write · Rotate the poster!</p></header>
-
+<nav class="tabs"><button data-t="study" class="on">📚 Estudo</button><button data-t="gen">🎲 Gerador de personagem</button></nav>
+<div id="tab-study"><nav class="sub" id="sub"></nav><label id="hpw"><input type="checkbox" id="hidept"> Esconder o português (clica numa palavra para a ver)</label><div id="subc"></div></div>
+<div id="tab-gen" hidden>
 <section class="bar ctl">
 <label>Personagem <select id="age"><option value="kid">Criança (10–13)</option><option value="adult">Adulto (20–45)</option><option value="any">Qualquer idade</option></select></label>
 <label>Nível <select id="lvl"><option value="1">Básico</option><option value="2" selected>+ Personalidade e roupa</option></select></label>
@@ -69,6 +80,7 @@ ul{margin:2px 0 0;padding-left:4px;list-style:none}.off{color:var(--mu);font-sty
 </section>
 
 <div class="main"><div class="fig" id="fig"></div><div id="cards"></div></div>
+</div>
 </div>
 
 <script>
@@ -203,6 +215,32 @@ $("#use").onclick=()=>{const v=$("#code").value.trim().toUpperCase();if(v){S.loc
  pdf.addImage(cv.toDataURL("image/jpeg",.95),"JPEG",(pw-iw)/2,8,iw,ih);
  await dl.save({filename:`character-${m.first}-${m.last}.pdf`,data:pdf.output("arraybuffer")});b.textContent="✔ PDF guardado"}catch(e){b.textContent=L}
  finally{if(w)w.remove();b.disabled=false;setTimeout(()=>b.textContent=L,2500)}}}catch(e){}})();
+const P=s=>s.split('|').map(x=>x.split('=')),
+JP='professor/a,veterinário/a,polícia,médico/a,enfermeiro/a,agricultor/a,bombeiro/a,cozinheiro/a,motorista,dentista,engenheiro/a,piloto,padeiro/a,fotógrafo/a,mecânico/a,empregado/a de mesa,cantor/a,artista'.split(','),
+MP='janeiro,fevereiro,março,abril,maio,junho,julho,agosto,setembro,outubro,novembro,dezembro'.split(','),
+VOC={app:[['Appearance',P('beautiful=bonita|handsome=bonito|pretty=giro/a|ugly=feio/a|young=jovem|old=velho/a')],['Build / weight',P('thin=magro/a|skinny=esquelético/a|slim=elegante|plump=rechonchudo/a|fat=gordo/a|obese=obeso/a')],['Height',P('short=baixo/a|tall=alto/a|medium height=estatura média')],['Face',P('oval=oval|long=longa|round=redonda|(a) beard=barba|(a) moustache=bigode|freckles=sardas|wrinkles=rugas|(a) dental brace=aparelho dentário|glasses=óculos')],['Hair',P('short=curto|medium-length=médio|long=comprido|curly=encaracolado|straight=liso|wavy=ondulado|blond=louro|dark=escuro|red=ruivo|brown=castanho|braids=tranças|(a) ponytail=rabo-de-cavalo')],['Eyes',P('brown=castanhos|blue=azuis|green=verdes|grey=cinzentos|black=pretos')]],
+per:[['Personality',P('curious=curioso/a|friendly=amigável|funny=engraçado/a|happy=feliz|hard-working=trabalhador/a|impatient=impaciente|intelligent=inteligente|kind=simpático/a|sad=triste|shy=tímido/a|smart=esperto/a|sociable=sociável')]],
+clo:[['Clothes',P('coat=casaco comprido|dress=vestido|hoodie=camisola de capuço|jacket=blusão|jeans=calças de ganga|shirt=camisa|shorts=calções|skirt=saia|socks=meias|sweater / jumper=camisola|tracksuit=fato de treino|trousers=calças de tecido|T-shirt=T-shirt')],['Footwear',P('boots=botas|flip-flops=chinelos (de praia)|sandals=sandálias|shoes=sapatos|trainers=sapatilhas')],['Accessories',P('bag=mala|belt=cinto|bracelet=pulseira|cap=boné|earrings=brincos|glasses=óculos|hat=chapéu|necklace=colar|watch=relógio de pulso')],['Colours',P('black=preto|white=branco|blue=azul|red=vermelho|green=verde|yellow=amarelo|grey=cinzento|pink=cor-de-rosa|orange=laranja|purple=roxo|brown=castanho')]],
+id:[['Countries → nationalities',CT.map(c=>[c[0],c[1]])],['Jobs',JB.map((j,i)=>[j,JP[i]])],['Months',MO.map((m,i)=>[m,MP[i]])]]},
+SUBS=[['app','👀 Appearance'],['per','😊 Personality'],['clo','👕 Clothes'],['id','🌍 Identity'],['be','📘 To be'],['hg','📗 Have got'],['pos','📙 Pronouns & possessives'],['txt','✍️ Model texts']],
+tb=(h,r)=>`<table><tr>${h.map(x=>`<th>${x}</th>`).join('')}</tr>${r.map(a=>`<tr>${a.map(x=>`<td>${x}</td>`).join('')}</tr>`).join('')}</table>`,
+ex=a=>a.map(x=>`<div class='ex'>${x}</div>`).join(''),
+MT=[['Model 1 — João',[['About me','Hello! My name is João Alves. I am forty-six years old and my birthday is on the 30th December. I am from Portugal so I am Portuguese. I am a teacher. I live with my parents and my brother and sister.'],['Appearance','I am tall and slim. I have got short, straight and brown hair and green eyes. I have got glasses but I have not got freckles.'],['Personality & clothes','I am wearing a black hoodie, black jeans, white socks and white and red trainers. I am impatient and unfriendly.'],['My family','João Alves is my father. He is sixty-six years old and his birthday is on the 29th December. He is from Spain so he is Spanish. He is a vet. Maria de Fátima Lopes is my mother. She is sixty-seven years old and her birthday is on the 28th December. She is from France so she is French. She is a police officer. Tiago and Rita are my siblings. They are twins. They are twelve years old and their birthday is on the 27th December. They are from Russia so they are Russian.']]],
+['Model 2 — Sophie',[['About me','Hello! My name is Sophie Green. I am twelve years old and my birthday is on the 14th March. I am from England so I am English. I am a student. I live with my parents and my sister.'],['Appearance','I am medium height and slim. I have got long, wavy and red hair and blue eyes. I have got a dental brace but I have not got glasses.'],['Personality & clothes','I am wearing a yellow T-shirt, blue jeans, white socks and grey trainers. I am friendly and funny.'],['My family','Peter Green is my father. He is forty-four years old and his birthday is on the 3rd June. He is from Ireland so he is Irish. He is a doctor. Anna Evans is my mother. She is forty-two years old and her birthday is on the 21st August. She is from Italy so she is Italian. She is a nurse. Lily is my sister. She is eight years old and her birthday is on the 9th November. She is from England so she is English.']]],
+['Writing frame — useful phrases',[['About me','Hello! My name is … · I am … years old and my birthday is on the … · I am from … so I am … · I am a … · I live with my …'],['Appearance','I am … (tall / short / medium height) and … (thin / slim / plump). · I have got … hair and … eyes. · I have got … but I have not got …'],['Personality & clothes','I am wearing a …, … and … · I am … and … (personality)'],['My family','… is my father / mother / brother / sister. · He / She is … years old and his / her birthday is on the … · He / She is from … so he / she is … · He / She is a … · They are twins.']]]],
+GR={be:()=>'<h3>Verb to be (ser / estar)</h3>'+tb(['','Affirmative','Negative','Question','Short answers'],[['I','I am (I’m)','I am not (I’m not)','Am I…?','Yes, I am. / No, I’m not.'],['you','you are (you’re)','you are not (aren’t)','Are you…?','Yes, you are. / No, you aren’t.'],['he / she / it','is (’s)','is not (isn’t)','Is he…?','Yes, he is. / No, he isn’t.'],['we / you / they','are (’re)','are not (aren’t)','Are they…?','Yes, they are. / No, they aren’t.']])+'<h3>Usamos to be para…</h3>'+ex(['<b>Nome e idade:</b> My name is Sophie. I am twelve years old.','<b>Origem e nacionalidade:</b> He is from Spain so he is Spanish.','<b>Profissão:</b> She is a police officer.','<b>Descrever (altura, peso, personalidade):</b> I am tall and slim. She is friendly and funny.','<b>Roupa (present continuous):</b> I am wearing a black hoodie.']),
+hg:()=>'<h3>Have got (ter)</h3>'+tb(['','Affirmative','Negative','Question','Short answers'],[['I / you / we / they','have got (’ve got)','have not got (haven’t got)','Have you got…?','Yes, I have. / No, I haven’t.'],['he / she / it','has got (’s got)','has not got (hasn’t got)','Has she got…?','Yes, she has. / No, she hasn’t.']])+'<h3>Usamos have got para…</h3>'+ex(['<b>Cabelo e olhos:</b> I have got short, straight and brown hair. She has got blue eyes.','<b>Características do rosto:</b> I have got glasses but I have not got freckles.','<b>Família e objetos:</b> I have got a brother and a sister.','<b>Atenção:</b> altura, peso e idade usam to be → I am tall (não “I have got tall”).']),
+pos:()=>'<h3>Personal pronouns, possessive determiners and possessive pronouns</h3>'+tb(['Personal pronoun','Possessive determiner','Possessive pronoun','Example'],[['I','my','mine','This is my hat. The hat is mine.'],['you','your','yours','Your hair is long. This bag is yours.'],['he','his','his','His birthday is on the 29th December.'],['she','her','hers','Her eyes are green. The glasses are hers.'],['it','its','—','The dog has got its bone.'],['we','our','ours','Our family is big.'],['they','their','theirs','Their birthday is on the 27th December.']])+ex(['<b>Possessive determiner</b> vem <u>antes do nome</u>: my brother, her hair.','<b>Possessive pronoun</b> <u>substitui o nome</u>: The blue bag is mine.','<b>’s</b> indica posse: Rita’s hair, Maria’s birthday.','<b>Personal pronouns</b> substituem o nome na frase: João is my father. <u>He</u> is sixty-six.'])};
+function sub(k){document.querySelectorAll('#sub button').forEach(b=>b.classList.toggle('on',b.dataset.k==k));const v=VOC[k];$('#hpw').hidden=!v;
+ let h=v?v.map(([t,it])=>`<h3>${t}</h3><div class='vg'>${it.map(([a,b])=>`<div class='w'><b>${a}</b><span>${b}</span></div>`).join('')}</div>`).join(''):k=='txt'?MT.map(([t,z])=>`<h3>${t}</h3>`+z.map(([n,x],i)=>`<div class='mz z${i}'><b>${i+1}. ${n}</b><br>${x}</div>`).join('')).join(''):GR[k]();
+ if(k=='id')h+=ex(['<b>Aniversário:</b> My birthday is on the 30th December. · <b>Idade:</b> I am forty-six years old.']);
+ $('#subc').innerHTML=h+`<button class='pri go' id='gogen'>🎲 Ir para o gerador de personagem →</button>`}
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('on',x==b));$('#tab-study').hidden=b.dataset.t!='study';$('#tab-gen').hidden=b.dataset.t!='gen'});
+$('#sub').innerHTML=SUBS.map(([k,t])=>`<button data-k='${k}'>${t}</button>`).join('');
+$('#sub').onclick=e=>{const b=e.target.closest('button');if(b)sub(b.dataset.k)};
+$('#hidept').onchange=e=>$('#subc').classList.toggle('hide',e.target.checked);
+$('#subc').onclick=e=>{if(e.target.matches('.w span'))e.target.classList.toggle('s');if(e.target.id=='gogen')document.querySelector(".tabs [data-t='gen']").click()};
+sub('app');
 tm();gen();
 </script>
 </body>
