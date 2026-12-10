@@ -206,14 +206,14 @@ $("#rst").onclick=()=>{clearInterval(S.run);S.run=null;S.rot=0;S.left=D();$("#go
 $("#dur").onchange=()=>{if(!S.run){S.left=D();tm()}};
 $("#new").onclick=gen;$("#lvl").onchange=R;
 $("#use").onclick=()=>{const v=$("#code").value.trim().toUpperCase();if(v){S.lock=[0,0,0,0];apply(v)}};
-(async()=>{try{const dl=await claude.use("downloads");if(!dl)return;const b=$("#sav");b.hidden=false;const L="📄 Guardar ficha em PDF (1 folha)";b.textContent=L;b.onclick=async()=>{
+(async()=>{try{let dl=null;try{dl=await claude.use("downloads")}catch(e){}const b=$("#sav");b.hidden=false;const L="📄 Guardar ficha em PDF (1 folha)";b.textContent=L;b.onclick=async()=>{
  const m=S.d[0];b.disabled=true;b.textContent="A gerar PDF…";let w;
  try{w=document.createElement("div");w.style.cssText="position:absolute;left:-10000px;top:0;width:1000px;padding:16px;box-sizing:border-box;background:#fff;color:#000;font:16px/1.4 system-ui,sans-serif;--bg:#fff;--card:#fff;--tx:#000;--mu:#555;--bd:#ccc;--pill:#ffe7c7";
  w.innerHTML=`<h1 style="margin:0 0 10px">${m.first} ${m.last}</h1><div class="main" style="display:grid;grid-template-columns:260px 1fr;gap:12px"><div class="fig">${$("#fig").innerHTML}</div><div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">${$("#cards").innerHTML}</div></div>`;
  w.querySelectorAll(".lk").forEach(x=>x.remove());document.body.appendChild(w);
  const cv=await html2canvas(w,{scale:2,backgroundColor:"#fff"}),land=cv.width>cv.height,pdf=new window.jspdf.jsPDF({orientation:land?"l":"p",unit:"mm",format:"a4"}),pw=pdf.internal.pageSize.getWidth(),ph=pdf.internal.pageSize.getHeight(),k=Math.min((pw-16)/cv.width,(ph-16)/cv.height),iw=cv.width*k,ih=cv.height*k;
  pdf.addImage(cv.toDataURL("image/jpeg",.95),"JPEG",(pw-iw)/2,8,iw,ih);
- await dl.save({filename:`character-${m.first}-${m.last}.pdf`,data:pdf.output("arraybuffer")});b.textContent="✔ PDF guardado"}catch(e){b.textContent=L}
+ const fn=`character-${m.first}-${m.last}.pdf`;if(dl)await dl.save({filename:fn,data:pdf.output("arraybuffer")});else pdf.save(fn);b.textContent="✔ PDF guardado"}catch(e){b.textContent=L}
  finally{if(w)w.remove();b.disabled=false;setTimeout(()=>b.textContent=L,2500)}}}catch(e){}})();
 const P=s=>s.split('|').map(x=>x.split('=')),
 JP='professor/a,veterinário/a,polícia,médico/a,enfermeiro/a,agricultor/a,bombeiro/a,cozinheiro/a,motorista,dentista,engenheiro/a,piloto,padeiro/a,fotógrafo/a,mecânico/a,empregado/a de mesa,cantor/a,artista'.split(','),
